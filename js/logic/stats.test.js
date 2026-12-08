@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { countHints, scoreSession, summarizeSessions } from './stats.js';
+import { countHints, scoreSession, sessionsOfSubject, summarizeSessions } from './stats.js';
 
 function answer(questionId, topic, isCorrect, given = 'x') {
   return { questionId, topic, isCorrect, given };
@@ -28,6 +28,22 @@ describe('scoreSession', () => {
 
   it('gives zero percent for a session without answers', () => {
     assert.deepEqual(scoreSession({ answers: [] }), { correct: 0, total: 0, percent: 0 });
+  });
+});
+
+describe('sessionsOfSubject', () => {
+  const mixed = [{ id: 'old' }, { id: 'e', subject: 'english' }, { id: 'n', subject: 'nature' }];
+
+  it('returns only sessions of the given subject', () => {
+    assert.deepEqual(sessionsOfSubject(mixed, 'nature').map((session) => session.id), ['n']);
+  });
+
+  it('counts sessions saved without a subject as English', () => {
+    assert.deepEqual(sessionsOfSubject(mixed, 'english').map((session) => session.id), ['old', 'e']);
+  });
+
+  it('returns nothing for a subject without sessions', () => {
+    assert.deepEqual(sessionsOfSubject(mixed, 'maths'), []);
   });
 });
 

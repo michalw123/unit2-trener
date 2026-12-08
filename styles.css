@@ -77,6 +77,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid #93c5fd; outline-
   background: var(--card);
 }
 .topic-card:hover { border-color: var(--primary); }
+.subject-card { padding: 18px; }
+.subject-card .topic-label { font-size: 1.2rem; }
 .topic-icon { font-size: 1.6rem; }
 .topic-label { font-weight: 600; }
 .topic-score { font-size: 0.9rem; color: var(--good); font-weight: 700; }

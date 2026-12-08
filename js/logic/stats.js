@@ -10,6 +10,14 @@ export function scoreSession(session) {
   return { correct, total, percent };
 }
 
+// Sesje zapisane, zanim doszły kolejne przedmioty, nie mają pola subject – to angielski.
+const FIRST_SUBJECT = 'english';
+
+/** Sesje jednego przedmiotu. */
+export function sessionsOfSubject(sessions, subjectId) {
+  return sessions.filter((session) => (session.subject ?? FIRST_SUBJECT) === subjectId);
+}
+
 /** Ile razy w tych odpowiedziach użyto przycisku podpowiedzi. */
 export function countHints(answers) {
   return answers.filter((answer) => answer.hasUsedHint).length;

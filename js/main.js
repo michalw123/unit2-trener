@@ -1,4 +1,4 @@
-import { ALL_QUESTIONS, TOPICS } from './data/all-questions.js';
+import { SUBJECTS } from './data/subjects.js';
 import {
   MISTAKES,
   STAGE_PICK,
@@ -9,33 +9,39 @@ import {
   pickMistakes,
 } from './logic/build-session.js';
 import { loadSessions, saveSession } from './logic/session-store.js';
-import { summarizeSessions } from './logic/stats.js';
+import { sessionsOfSubject, summarizeSessions } from './logic/stats.js';
 import { showHome } from './ui/home-view.js';
 import { showParent } from './ui/parent-view.js';
 import { showQuiz } from './ui/quiz-view.js';
 import { showResult } from './ui/result-view.js';
+import { showSubjects } from './ui/subject-view.js';
 
 const MILLISECONDS_IN_SECOND = 1000;
 const root = document.getElementById('app');
 const storage = window.localStorage;
-const questionsById = new Map(ALL_QUESTIONS.map((question) => [question.id, question]));
 
 let currentStage = STAGE_PICK;
 
-function pickQuestions(mode, topic, stage, lastResults) {
-  if (mode === 'test') return buildTestSession(ALL_QUESTIONS, TOPICS);
-  if (topic === MISTAKES) return buildMistakesSession(ALL_QUESTIONS, lastResults);
-  return buildPracticeSession(filterByStage(ALL_QUESTIONS, stage), topic, lastResults);
+function loadSubjectSessions(subject) {
+  return sessionsOfSubject(loadSessions(storage), subject.id);
 }
 
-function startSession(mode, topic) {
-  const { lastResults } = summarizeSessions(loadSessions(storage));
+function pickQuestions(subject, mode, topic, stage, lastResults) {
+  if (mode === 'test') return buildTestSession(subject.questions, subject.topics);
+  if (topic === MISTAKES) return buildMistakesSession(subject.questions, lastResults);
+  return buildPracticeSession(filterByStage(subject.questions, stage), topic, lastResults);
+}
+
+function startSession(subject, mode, topic) {
+  const { lastResults } = summarizeSessions(loadSubjectSessions(subject));
   const isStaged = mode === 'practice' && topic !== MISTAKES;
   const stage = isStaged ? currentStage : null;
-  const questions = pickQuestions(mode, topic, stage, lastResults);
+  const questions = pickQuestions(subject, mode, topic, stage, lastResults);
+  const questionsById = new Map(subject.questions.map((question) => [question.id, question]));
   const startedAtMs = Date.now();
   const session = {
     id: String(startedAtMs),
+    subject: subject.id,
     mode,
     topic,
     stage,
@@ -50,8 +56,12 @@ function startSession(mode, topic) {
     session.durationSeconds = Math.round((Date.now() - startedAtMs) / MILLISECONDS_IN_SECOND);
     saveSession(storage, session);
   };
-  const handleFinish = () =>
-    showResult(root, { session, questionsById, onAgain: () => startSession(mode, topic), onHome: goHome });
+  const handleFinish = () => showResult(root, {
+    session,
+    questionsById,
+    onAgain: () => startSession(subject, mode, topic),
+    onHome: () => goHome(subject),
+  });
 
   showQuiz(root, {
     title: mode === 'test' ? 'Test' : 'Ćwiczenia',
@@ -59,36 +69,42 @@ function startSession(mode, topic) {
     hasFeedback: mode === 'practice',
     onAnswer: handleAnswer,
     onFinish: handleFinish,
-    onQuit: goHome,
+    onQuit: () => goHome(subject),
   });
 }
 
-function goParent() {
-  const sessions = loadSessions(storage);
+function goParent(subject) {
+  const sessions = loadSubjectSessions(subject);
   showParent(root, {
+    title: `Statystyki – ${subject.label}`,
     sessions,
     summary: summarizeSessions(sessions),
-    topics: TOPICS,
-    questionsById,
-    onHome: goHome,
+    topics: subject.topics,
+    questionsById: new Map(subject.questions.map((question) => [question.id, question])),
+    onHome: () => goHome(subject),
   });
 }
 
-function goHome() {
-  const summary = summarizeSessions(loadSessions(storage));
+function goHome(subject) {
+  const summary = summarizeSessions(loadSubjectSessions(subject));
   showHome(root, {
-    topics: TOPICS,
+    subject,
     summary,
-    mistakeCount: pickMistakes(ALL_QUESTIONS, summary.lastResults).length,
+    mistakeCount: pickMistakes(subject.questions, summary.lastResults).length,
     stage: currentStage,
     onStageChange: (stage) => {
       currentStage = stage;
-      goHome();
+      goHome(subject);
     },
-    onPractice: (topic) => startSession('practice', topic),
-    onTest: () => startSession('test', 'all'),
-    onParent: goParent,
+    onPractice: (topic) => startSession(subject, 'practice', topic),
+    onTest: () => startSession(subject, 'test', 'all'),
+    onParent: () => goParent(subject),
+    onBack: goSubjects,
   });
 }
 
-goHome();
+function goSubjects() {
+  showSubjects(root, { subjects: SUBJECTS, onPick: goHome });
+}
+
+goSubjects();

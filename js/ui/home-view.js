@@ -24,12 +24,12 @@ function stageSwitch(stage, onStageChange) {
 }
 
 /**
- * Ekran startowy.
- * props: { topics, summary, mistakeCount, stage, onStageChange(stage),
- *          onPractice(topicId), onTest(), onParent() }
+ * Ekran startowy jednego przedmiotu.
+ * props: { subject, summary, mistakeCount, stage, onStageChange(stage),
+ *          onPractice(topicId), onTest(), onParent(), onBack() }
  */
 export function showHome(root, props) {
-  const { topics, summary, mistakeCount, stage, onStageChange, onPractice, onTest, onParent } = props;
+  const { subject, summary, mistakeCount, stage, onStageChange, onPractice, onTest, onParent, onBack } = props;
   const mistakesButton = el('button', {
     class: 'button button-warn',
     text: `Powtórz moje błędy (${mistakeCount})`,
@@ -37,9 +37,10 @@ export function showHome(root, props) {
   });
 
   show(root, [
+    el('button', { class: 'link', text: '← Przedmioty', onClick: onBack }),
     el('header', { class: 'hero' }, [
-      el('h1', { text: 'Unit 2 – trening' }),
-      el('p', { text: 'Clothes, adjectives, be and time. Poćwicz, a potem zrób test!' }),
+      el('h1', { text: `${subject.icon} ${subject.label}` }),
+      el('p', { text: `${subject.description}. Poćwicz, a potem zrób test!` }),
     ]),
     el('section', { class: 'stack' }, [
       el('button', { class: 'button button-primary', text: '📝 Zrób test (20 pytań)', onClick: onTest }),
@@ -48,7 +49,7 @@ export function showHome(root, props) {
     el('h2', { text: 'Ćwiczenia – wybierz etap i temat' }),
     stageSwitch(stage, onStageChange),
     el('section', { class: 'topic-grid' }, [
-      ...topics.map((topic) => topicCard(topic, summary.byTopic[topic.id], onPractice)),
+      ...subject.topics.map((topic) => topicCard(topic, summary.byTopic[topic.id], onPractice)),
       el('button', { class: 'topic-card', onClick: () => onPractice(ALL_TOPICS) }, [
         el('span', { class: 'topic-icon', text: '🎲' }),
         el('span', { class: 'topic-label', text: 'Wszystko po trochu' }),

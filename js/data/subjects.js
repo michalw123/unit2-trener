@@ -1,0 +1,34 @@
+import { ALL_QUESTIONS, TOPICS } from './all-questions.js';
+import { NATURE_LAND_QUESTIONS } from './nature-land-questions.js';
+import { NATURE_LIFE_QUESTIONS } from './nature-life-questions.js';
+import { NATURE_MATTER_QUESTIONS } from './nature-matter-questions.js';
+
+// testCount: ile pytań z tematu trafia do testu (razem 20).
+const NATURE_TOPICS = [
+  { id: 'matter', label: 'Materia i stany skupienia', icon: '🧪', testCount: 3 },
+  { id: 'solids', label: 'Ciała stałe', icon: '🧱', testCount: 3 },
+  { id: 'landforms', label: 'Formy terenu', icon: '⛰️', testCount: 3 },
+  { id: 'rocks', label: 'Skały', icon: '🪨', testCount: 3 },
+  { id: 'soil', label: 'Gleba', icon: '🌱', testCount: 3 },
+  { id: 'home', label: 'Rośliny i zwierzęta w domu', icon: '🏠', testCount: 2 },
+  { id: 'local', label: 'Rośliny i zwierzęta w okolicy', icon: '🌳', testCount: 3 },
+];
+
+export const SUBJECTS = [
+  {
+    id: 'english',
+    label: 'Angielski – Unit 2',
+    icon: '🇬🇧',
+    description: 'Clothes, adjectives, be and time',
+    topics: TOPICS,
+    questions: ALL_QUESTIONS,
+  },
+  {
+    id: 'nature',
+    label: 'Przyroda',
+    icon: '🌍',
+    description: 'Materia, formy terenu, skały, gleba, rośliny i zwierzęta',
+    topics: NATURE_TOPICS,
+    questions: [...NATURE_MATTER_QUESTIONS, ...NATURE_LAND_QUESTIONS, ...NATURE_LIFE_QUESTIONS],
+  },
+];

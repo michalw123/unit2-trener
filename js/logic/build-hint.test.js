@@ -18,6 +18,11 @@ describe('buildHint', () => {
     assert.equal(buildHint({ type: 'type', answers: ['T-shirt'] }), 'Zaczyna się na „T”, liter: 6');
   });
 
+  it('counts Polish letters and digits in the answer', () => {
+    assert.equal(buildHint({ type: 'type', answers: ['wzgórze'] }), 'Zaczyna się na „w”, liter: 7');
+    assert.equal(buildHint({ type: 'type', answers: ['300'] }), 'Zaczyna się na „3”, liter: 3');
+  });
+
   it('shows the first letter and the number of words of a longer answer', () => {
     assert.equal(buildHint({ type: 'choice', answers: ['quarter past seven'] }), 'Zaczyna się na „q”, wyrazów: 3');
   });

@@ -64,20 +64,20 @@ function sessionsTable(sessions, topics) {
 
 /**
  * Statystyki dla rodzica.
- * props: { sessions, summary, topics, questionsById, onHome() }
+ * props: { title, sessions, summary, topics, questionsById, onHome() }
  */
 export function showParent(root, props) {
-  const { sessions, summary, topics, questionsById, onHome } = props;
+  const { title, sessions, summary, topics, questionsById, onHome } = props;
   const back = el('button', { class: 'link', text: '← Wróć', onClick: onHome });
   if (sessions.length === 0) {
-    show(root, [back, el('h1', { text: 'Statystyki' }), el('p', { text: 'Jeszcze nic tu nie ma. Statystyki pojawią się po pierwszych ćwiczeniach.' })]);
+    show(root, [back, el('h1', { text: title }), el('p', { text: 'Jeszcze nic tu nie ma. Statystyki pojawią się po pierwszych ćwiczeniach.' })]);
     return;
   }
   const mistakes = summary.mistakes.slice(0, MAX_MISTAKES_SHOWN);
 
   show(root, [
     back,
-    el('h1', { text: 'Statystyki' }),
+    el('h1', { text: title }),
     el('section', { class: 'stat-grid' }, [
       statTile(`${percentOf(summary.totalCorrect, summary.totalAnswers)}%`, 'dobrych odpowiedzi'),
       statTile(String(summary.totalAnswers), 'odpowiedzi łącznie'),

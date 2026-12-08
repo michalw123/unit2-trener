@@ -9,6 +9,6 @@ export function buildHint(question) {
   const words = answer.split(' ');
   if (question.type === 'order') return `Pierwszy wyraz: ${words[0]}`;
   const start = answer.match(/^'?./)[0];
-  const size = words.length > 1 ? `wyrazów: ${words.length}` : `liter: ${answer.replace(/[^a-z]/gi, '').length}`;
+  const size = words.length > 1 ? `wyrazów: ${words.length}` : `liter: ${answer.replace(/[^\p{L}\p{N}]/gu, '').length}`;
   return `Zaczyna się na „${start}”, ${size}`;
 }

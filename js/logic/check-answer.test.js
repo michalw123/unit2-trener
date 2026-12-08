@@ -25,6 +25,16 @@ describe('checkAnswer', () => {
     assert.equal(checkAnswer({ answers: ["'m not"] }, 'm not').hasApostropheSlip, true);
   });
 
+  it('accepts Polish answers typed without Polish letters', () => {
+    assert.equal(checkAnswer({ answers: ['wzgórze'] }, 'wzgorze').isCorrect, true);
+    assert.equal(checkAnswer({ answers: ['gruzełkową'] }, 'Gruzelkowa').isCorrect, true);
+    assert.equal(checkAnswer({ answers: ['żwir'] }, 'zwir').hasApostropheSlip, false);
+  });
+
+  it('rejects a different Polish word', () => {
+    assert.equal(checkAnswer({ answers: ['luźne'] }, 'lite').isCorrect, false);
+  });
+
   it('rejects a wrong answer', () => {
     assert.deepEqual(checkAnswer(question, "aren't"), { isCorrect: false, hasApostropheSlip: false });
   });
