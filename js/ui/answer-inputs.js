@@ -11,7 +11,8 @@ function choiceInput(question, onSubmit) {
   ));
 }
 
-function typeInput(onSubmit) {
+function typeInput(question, onSubmit) {
+  const isNumber = /^\d+$/.test(question.answers[0]);
   const input = el('input', {
     class: 'text-input',
     type: 'text',
@@ -20,6 +21,7 @@ function typeInput(onSubmit) {
     autocapitalize: 'off',
     autocorrect: 'off',
     spellcheck: 'false',
+    inputmode: isNumber ? 'numeric' : 'text',
   });
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -71,5 +73,5 @@ function orderInput(question, onSubmit) {
 export function renderAnswerInput(question, onSubmit) {
   if (question.type === 'choice') return choiceInput(question, onSubmit);
   if (question.type === 'order') return orderInput(question, onSubmit);
-  return typeInput(onSubmit);
+  return typeInput(question, onSubmit);
 }

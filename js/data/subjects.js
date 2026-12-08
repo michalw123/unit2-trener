@@ -1,4 +1,5 @@
 import { ALL_QUESTIONS, TOPICS } from './all-questions.js';
+import { MATH_QUESTIONS, MATH_TOPICS } from './math-questions.js';
 import { NATURE_LAND_QUESTIONS } from './nature-land-questions.js';
 import { NATURE_LIFE_QUESTIONS } from './nature-life-questions.js';
 import { NATURE_MATTER_QUESTIONS } from './nature-matter-questions.js';
@@ -30,5 +31,13 @@ export const SUBJECTS = [
     description: 'Materia, formy terenu, skały, gleba, rośliny i zwierzęta',
     topics: NATURE_TOPICS,
     questions: [...NATURE_MATTER_QUESTIONS, ...NATURE_LAND_QUESTIONS, ...NATURE_LIFE_QUESTIONS],
+  },
+  {
+    id: 'math',
+    label: 'Matematyka – mnożenie do 100',
+    icon: '🔢',
+    description: 'Tabliczka mnożenia od 2 do 10',
+    topics: MATH_TOPICS,
+    questions: MATH_QUESTIONS,
   },
 ];
