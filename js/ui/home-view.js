@@ -26,10 +26,11 @@ function stageSwitch(stage, onStageChange) {
 /**
  * Ekran startowy jednego przedmiotu.
  * props: { subject, summary, mistakeCount, stage, onStageChange(stage),
- *          onPractice(topicId), onTest(), onParent(), onBack() }
+ *          onPractice(topicId), onTest(), onParent(), onBack()?, onNotes()? }
+ * onBack: powrót do listy przedmiotów; onNotes: otwiera ściągę – oba tylko, gdy podane.
  */
 export function showHome(root, props) {
-  const { subject, summary, mistakeCount, stage, onStageChange, onPractice, onTest, onParent, onBack } = props;
+  const { subject, summary, mistakeCount, stage, onStageChange, onPractice, onTest, onParent, onBack, onNotes } = props;
   const mistakesButton = el('button', {
     class: 'button button-warn',
     text: `Powtórz moje błędy (${mistakeCount})`,
@@ -37,12 +38,13 @@ export function showHome(root, props) {
   });
 
   show(root, [
-    el('button', { class: 'link', text: '← Przedmioty', onClick: onBack }),
+    ...(onBack ? [el('button', { class: 'link', text: '← Przedmioty', onClick: onBack })] : []),
     el('header', { class: 'hero' }, [
       el('h1', { text: `${subject.icon} ${subject.label}` }),
       el('p', { text: `${subject.description}. Poćwicz, a potem zrób test!` }),
     ]),
     el('section', { class: 'stack' }, [
+      ...(onNotes ? [el('button', { class: 'button', text: '📖 Ściąga – zacznij od niej', onClick: onNotes })] : []),
       el('button', { class: 'button button-primary', text: '📝 Zrób test (20 pytań)', onClick: onTest }),
       ...(mistakeCount > 0 ? [mistakesButton] : []),
     ]),

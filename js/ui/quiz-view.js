@@ -2,13 +2,20 @@ import { buildHint } from '../logic/build-hint.js';
 import { checkAnswer } from '../logic/check-answer.js';
 import { renderAnswerInput } from './answer-inputs.js';
 import { el, show } from './dom.js';
+import { renderFigure } from './figure-view.js';
 
 const APOSTROPHE_NOTE = 'Dobrze, ale pamiętaj o apostrofie!';
+const LONG_TEXT_LENGTH = 45;
+
+function textClass(text) {
+  return text.length > LONG_TEXT_LENGTH ? 'question-text is-long' : 'question-text';
+}
 
 function questionCard(question) {
   return el('div', { class: 'question' }, [
     el('p', { class: 'question-prompt', text: question.prompt }),
-    ...(question.text ? [el('p', { class: 'question-text', text: question.text })] : []),
+    ...(question.text ? [el('p', { class: textClass(question.text), text: question.text })] : []),
+    ...(question.figure ? [renderFigure(question.figure)] : []),
   ]);
 }
 
