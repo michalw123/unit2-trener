@@ -3,6 +3,7 @@ import { MATH_QUESTIONS, MATH_TOPICS } from './math-questions.js';
 import { NATURE_LAND_QUESTIONS } from './nature-land-questions.js';
 import { NATURE_LIFE_QUESTIONS } from './nature-life-questions.js';
 import { NATURE_MATTER_QUESTIONS } from './nature-matter-questions.js';
+import { UNIT3_QUESTIONS, UNIT3_TOPICS } from './unit3-questions.js';
 
 // testCount: ile pytań z tematu trafia do testu (razem 20).
 const NATURE_TOPICS = [
@@ -16,6 +17,14 @@ const NATURE_TOPICS = [
 ];
 
 export const SUBJECTS = [
+  {
+    id: 'english3',
+    label: 'Angielski – Unit 3',
+    icon: '🎸',
+    description: 'Our things: rzeczy, meble, przyimki, ceny, my/your, whose, this/that',
+    topics: UNIT3_TOPICS,
+    questions: UNIT3_QUESTIONS,
+  },
   {
     id: 'english',
     label: 'Angielski – Unit 2',
